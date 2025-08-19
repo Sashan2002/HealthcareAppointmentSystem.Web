@@ -1,0 +1,102 @@
+﻿<!-- Views/Doctor/Dashboard.cshtml -->
+@model List<Appointment>
+    @{
+    ViewBag.Title = "Doctor Dashboard";
+    }
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>Today's Appointments - @DateTime.Today.ToString("dddd, MMMM dd, yyyy")</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="@Url.Action(" ViewAppointments")" class="btn btn-outline-primary">
+                View All Appointments
+            </a>
+            <a href="@Url.Action(" UpdateProfile")" class="btn btn-outline-secondary">
+                Update Profile
+            </a>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+    <div class="row">
+        @foreach (var appointment in Model)
+        {
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <span><strong>@appointment.AppointmentTime.ToString(@"hh\:mm")</strong></span>
+                    <span class="badge bg-@(appointment.Status == " Confirmed" ? "success" : appointment.Status=="Scheduled" ? "warning" : "info" )">
+                        @appointment.Status
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h6>@appointment.Patient.User.FirstName @appointment.Patient.User.LastName</h6>
+                    <p><strong>Contact:</strong> @appointment.Patient.User.Phone</p>
+                    <p><strong>Reason:</strong> @appointment.Reason</p>
+
+                    <div class="btn-group" role="group">
+                        @if (appointment.Status == "Scheduled")
+                        {
+                        <form method="post" action="@Url.Action(" UpdateAppointmentStatus")" class="d-inline">
+                            <input type="hidden" name="appointmentId" value="@appointment.AppointmentID" />
+                            <input type="hidden" name="status" value="Confirmed" />
+                            <button type="submit" class="btn btn-sm btn-success">Confirm</button>
+                        </form>
+                        }
+
+                        <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#notesModal@(appointment.AppointmentID)">
+                            Add Notes
+                        </button>
+
+                        @if (appointment.Status != "Completed")
+                        {
+                        <form method="post" action="@Url.Action(" UpdateAppointmentStatus")" class="d-inline">
+                            <input type="hidden" name="appointmentId" value="@appointment.AppointmentID" />
+                            <input type="hidden" name="status" value="Completed" />
+                            <button type="submit" class="btn btn-sm btn-outline-success">Complete</button>
+                        </form>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes Modal -->
+            <div class="modal fade" id="notesModal@(appointment.AppointmentID)" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form method="post" action="@Url.Action(" UpdateAppointmentStatus")">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Add Consultation Notes</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <input type="hidden" name="appointmentId" value="@appointment.AppointmentID" />
+                                <input type="hidden" name="status" value="@appointment.Status" />
+                                <div class="mb-3">
+                                    <label class="form-label">Consultation Notes</label>
+                                    <textarea name="notes" class="form-control" rows="4"
+                                              placeholder="Enter diagnosis, treatment, recommendations...">@appointment.ConsultationNotes</textarea>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="submit" class="btn btn-primary">Save Notes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    }
+    else
+    {
+    <div class="alert alert-info">
+        <h4>No appointments scheduled for today</h4>
+        <p>You have no appointments scheduled for today. Enjoy your free time!</p>
+    </div>
+    }

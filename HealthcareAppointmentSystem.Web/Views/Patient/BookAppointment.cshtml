@@ -1,0 +1,73 @@
+﻿<!-- Views/Patient/BookAppointment.cshtml -->
+@model Doctor
+@{
+    ViewBag.Title = "Book Appointment";
+}
+
+<h2>Book Appointment</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Doctor Information</h5>
+            </div>
+            <div class="card-body">
+                <h6>Dr. @Model.User.FirstName @Model.User.LastName</h6>
+                <p><strong>Specialty:</strong> @Model.Specialty.SpecialtyName</p>
+                <p><strong>Location:</strong> @Model.Location</p>
+                <p><strong>Fee:</strong> Rs. @Model.ConsultationFee.ToString("N2")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Appointment Details</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <input type="hidden" name="doctorId" value="@Model.DoctorID" />
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Appointment Date *</label>
+                                <input type="date" name="appointmentDate" class="form-control"
+                                       min="@DateTime.Today.ToString(" yyyy-MM-dd")" required />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Preferred Time *</label>
+                                <select name="appointmentTime" class="form-select" required>
+                                    <option value="">Select Time</option>
+                                    <option value="09:00:00">9:00 AM</option>
+                                    <option value="09:30:00">9:30 AM</option>
+                                    <option value="10:00:00">10:00 AM</option>
+                                    <option value="10:30:00">10:30 AM</option>
+                                    <option value="11:00:00">11:00 AM</option>
+                                    <option value="11:30:00">11:30 AM</option>
+                                    <option value="14:00:00">2:00 PM</option>
+                                    <option value="14:30:00">2:30 PM</option>
+                                    <option value="15:00:00">3:00 PM</option>
+                                    <option value="15:30:00">3:30 PM</option>
+                                    <option value="16:00:00">4:00 PM</option>
+                                    <option value="16:30:00">4:30 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Visit</label>
+                        <textarea name="reason" class="form-control" rows="3"
+                                  placeholder="Please describe your symptoms or reason for consultation"></textarea>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="@Url.Action(" SearchDoctors")" class="btn btn-secondary">Back to Search</a>
+                        <button type="submit" class="btn btn-primary">Book Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+﻿<!-- Views/Patient/Dashboard.cshtml -->
+@model List<Appointment>
+    @{
+    ViewBag.Title = "Patient Dashboard";
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <h2>My Upcoming Appointments</h2>
+            @if (Model.Any())
+            {
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Doctor</th>
+                            <th>Specialty</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var appointment in Model)
+                        {
+                        <tr>
+                            <td>@appointment.AppointmentDate.ToString("dd/MM/yyyy")</td>
+                            <td>@appointment.AppointmentTime.ToString(@"hh\:mm")</td>
+                            <td>Dr. @appointment.Doctor.User.FirstName @appointment.Doctor.User.LastName</td>
+                            <td>@appointment.Doctor.Specialty.SpecialtyName</td>
+                            <td><span class="badge bg-info">@appointment.Status</span></td>
+                            <td>
+                                <a href="#" class="btn btn-sm btn-outline-primary">View Details</a>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            }
+            else
+            {
+            <div class="alert alert-info">
+                No upcoming appointments. <a href="@Url.Action(" SearchDoctors")">Book an appointment now</a>
+            </div>
+            }
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a href="@Url.Action(" SearchDoctors")" class="btn btn-primary w-100 mb-2">
+                        <i class="fas fa-search"></i> Find a Doctor
+                    </a>
+                    <a href="@Url.Action(" AppointmentHistory")" class="btn btn-outline-primary w-100 mb-2">
+                        <i class="fas fa-history"></i> View History
+                    </a>
+                    <a href="@Url.Action(" UpdateProfile")" class="btn btn-outline-secondary w-100">
+                        <i class="fas fa-user-edit"></i> Update Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>

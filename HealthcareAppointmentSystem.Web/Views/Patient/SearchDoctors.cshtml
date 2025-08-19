@@ -1,0 +1,77 @@
+﻿<!-- Views/Patient/SearchDoctors.cshtml -->
+@model List<Doctor>
+    @{
+    ViewBag.Title = "Search Doctors";
+    }
+
+    <h2>Find a Doctor</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Specialty</label>
+                        <select name="specialty" class="form-select">
+                            <option value="">All Specialties</option>
+                            @foreach (var specialty in ViewBag.Specialties as List
+                            <Specialty>
+                                )
+                                {
+                                <option value="@specialty.SpecialtyName">@specialty.SpecialtyName</option>
+                                }
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Location</label>
+                        <input type="text" name="location" class="form-control" placeholder="Enter location" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">&nbsp;</label>
+                        <div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        @foreach (var doctor in Model)
+        {
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Dr. @doctor.User.FirstName @doctor.User.LastName</h5>
+                    <small class="text-muted">@doctor.Specialty.SpecialtyName</small>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-8">
+                            <p><strong>Qualifications:</strong> @doctor.Qualifications</p>
+                            <p><strong>Experience:</strong> @doctor.Experience years</p>
+                            <p><strong>Location:</strong> @doctor.Location</p>
+                            <p><strong>Consultation Fee:</strong> Rs. @doctor.ConsultationFee.ToString("N2")</p>
+                        </div>
+                        <div class="col-4 text-end">
+                            @if (doctor.IsAvailable)
+                            {
+                            <span class="badge bg-success mb-2">Available</span><br>
+                            <a href="@Url.Action(" BookAppointment", new { doctorId=doctor.DoctorID })" class="btn btn-primary btn-sm">
+                                Book Appointment
+                            </a>
+                            }
+                            else
+                            {
+                            <span class="badge bg-danger">Unavailable</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>

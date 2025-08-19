@@ -1,0 +1,89 @@
+﻿<!-- Views/Admin/AddDoctor.cshtml -->
+@{
+    ViewBag.Title = "Add New Doctor";
+}
+
+<h2>Add New Doctor</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Personal Information</h5>
+                            <div class="mb-3">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" name="FirstName" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" name="LastName" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email *</label>
+                                <input type="email" name="Email" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="text" name="Phone" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea name="Address" class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Professional Information</h5>
+                            <div class="mb-3">
+                                <label class="form-label">Username *</label>
+                                <input type="text" name="Username" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password *</label>
+                                <input type="password" name="Password" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">License Number *</label>
+                                <input type="text" name="LicenseNumber" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Specialty *</label>
+                                <select name="SpecialtyID" class="form-select" required>
+                                    <option value="">Select Specialty</option>
+                                    @foreach (var specialty in ViewBag.Specialties as List
+                                    <Specialty>
+                                        )
+                                        {
+                                        <option value="@specialty.SpecialtyID">@specialty.SpecialtyName</option>
+                                        }
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Consultation Fee (Rs.) *</label>
+                                <input type="number" name="ConsultationFee" class="form-control" step="0.01" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Experience (Years)</label>
+                                <input type="number" name="Experience" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <input type="text" name="Location" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Qualifications</label>
+                                <textarea name="Qualifications" class="form-control" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="@Url.Action(" ManageDoctors")" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Add Doctor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

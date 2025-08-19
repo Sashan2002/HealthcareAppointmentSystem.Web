@@ -1,0 +1,58 @@
+﻿<!-- Views/Admin/ManageDoctors.cshtml -->
+@model List<Doctor>
+    @{
+    ViewBag.Title = "Manage Doctors";
+    }
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Manage Doctors</h2>
+        <a href="@Url.Action(" AddDoctor")" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Doctor
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Specialty</th>
+                            <th>License</th>
+                            <th>Consultation Fee</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var doctor in Model)
+                        {
+                        <tr>
+                            <td>Dr. @doctor.User.FirstName @doctor.User.LastName</td>
+                            <td>@doctor.Specialty.SpecialtyName</td>
+                            <td>@doctor.LicenseNumber</td>
+                            <td>Rs. @doctor.ConsultationFee.ToString("N2")</td>
+                            <td>@doctor.Location</td>
+                            <td>
+                                @if (doctor.IsAvailable)
+                                {
+                                <span class="badge bg-success">Available</span>
+                                }
+                                else
+                                {
+                                <span class="badge bg-danger">Unavailable</span>
+                                }
+                            </td>
+                            <td>
+                                <a href="@Url.Action(" EditDoctor", new { id=doctor.DoctorID })" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a href="@Url.Action(" ViewDoctorSchedule", new { id=doctor.DoctorID })" class="btn btn-sm btn-outline-info">Schedule</a>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>

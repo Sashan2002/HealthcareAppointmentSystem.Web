@@ -1,0 +1,74 @@
+﻿<!-- Views/Home/Register.cshtml -->
+@{
+    ViewBag.Title = "Patient Registration";
+}
+
+<h2>Patient Registration</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Personal Information</h5>
+                            <div class="mb-3">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" name="FirstName" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" name="LastName" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email *</label>
+                                <input type="email" name="Email" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="text" name="Phone" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea name="Address" class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Account Information</h5>
+                            <div class="mb-3">
+                                <label class="form-label">Username *</label>
+                                <input type="text" name="Username" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password *</label>
+                                <input type="password" name="Password" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" name="DateOfBirth" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Gender</label>
+                                <select name="Gender" class="form-select">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Emergency Contact</label>
+                                <input type="text" name="EmergencyContact" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="@Url.Action(" Index")" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

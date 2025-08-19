@@ -1,0 +1,96 @@
+﻿<!-- Views/Admin/GenerateReports.cshtml -->
+@model ReportViewModel
+@{
+    ViewBag.Title = "Reports";
+}
+
+<h2>System Reports</h2>
+
+<div class="row mb-4">
+    <div class="col-md-2">
+        <div class="card bg-primary text-white text-center">
+            <div class="card-body">
+                <h3>@Model.TotalPatients</h3>
+                <p>Total Patients</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card bg-success text-white text-center">
+            <div class="card-body">
+                <h3>@Model.TotalDoctors</h3>
+                <p>Total Doctors</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card bg-info text-white text-center">
+            <div class="card-body">
+                <h3>@Model.TotalAppointments</h3>
+                <p>Total Appointments</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card bg-warning text-white text-center">
+            <div class="card-body">
+                <h3>@Model.CompletedAppointments</h3>
+                <p>Completed</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card bg-danger text-white text-center">
+            <div class="card-body">
+                <h3>@Model.CancelledAppointments</h3>
+                <p>Cancelled</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card bg-secondary text-white text-center">
+            <div class="card-body">
+                <h3>@Model.MonthlyAppointments</h3>
+                <p>This Month</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Appointment Status Distribution</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="statusChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Monthly Appointments Trend</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="monthlyChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>// Status Distribution Chart
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    new Chart(statusCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Completed', 'Scheduled', 'Confirmed', 'Cancelled'],
+            datasets: [{
+                data: [@Model.CompletedAppointments, @(Model.TotalAppointments - Model.CompletedAppointments - Model.CancelledAppointments), 0, @Model.CancelledAppointments],
+                backgroundColor: ['#28a745', '#ffc107', '#17a2b8', '#dc3545']
+            }]
+        }
+    });
+</script>
